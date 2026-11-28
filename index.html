@@ -480,7 +480,7 @@ function stateView(sec, key, idx) {
 function sectionView(scen, si, sec) {
   const key = scen.id + "/" + si;
   const steps = stepsOf(sec);
-  if (!(key in selected)) selected[key] = steps.length - 1;
+  if (!(key in selected)) selected[key] = 0;  // open at the first step, so Next walks forward
   const idx = selected[key];
   const node = el("section", { class: "sec", id: "sec-" + scen.id + "-" + si });
   node.append(el("h2", {}, sec.title));
